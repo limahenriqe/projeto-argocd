@@ -1,22 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
-  name: nginx-demo
+  name: projeto-argocd
+
 spec:
   replicas: 1
 
   selector:
     matchLabels:
-      app: nginx-demo
-  
+      app: projeto-argocd
+
   template:
     metadata:
       labels:
-        app: nginx-demo
-    
+        app: projeto-argocd
+
     spec:
       containers:
-        - name: nginx
-          image: nginx:latest
+        - name: projeto-argocd
+          image: ghcr.io/liimahenriqe/projeto-argocd:latest
+
           ports:
-            - containerPort: 80
+            - containerPort: 3000
